@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>자기소개 모바일 웹페이지</title>
+
+  <!-- jQuery (가산점) -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', sans-serif; background: #f5f7ff; }
+
+    header {
+      background: #4a6ee0;
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+    }
+
+    nav ul {
+      display: flex;
+      justify-content: space-around;
+      background: #e8eeff;
+      padding: 10px 0;
+    }
+
+    nav li {
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      color: #2b3a8f;
+    }
+
+    section {
+      display: none;
+      padding: 26px;
+      text-align: center;
+      min-height: 60vh;
+    }
+
+    section.active { display: block; }
+
+    img {
+      max-width: 100%;
+      border-radius: 14px;
+      margin: 18px 0;
+    }
+
+    /* 프로필 이미지 (Home) */
+    .profile-img {
+      width: 180px;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid #4a6ee0;
+    }
+
+    /* 음악 카드 */
+    .music-box {
+      margin-top: 24px;
+      padding: 16px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #e8f0ff, #f5f9ff);
+      box-shadow: 0 8px 20px rgba(0, 60, 150, 0.15);
+    }
+
+    .music-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: #1f3c88;
+      margin-bottom: 12px;
+    }
+
+    .video-wrapper {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 12px;
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+    }
+
+    footer {
+      background: #2b2b2b;
+      color: #fff;
+      text-align: center;
+      padding: 12px;
+      font-size: 12px;
+    }
+  </style>
+
+  </head>
+
+<body>
+
+<header>
+  <h1>My Profile</h1>
+</header>
+
+<nav>
+  <ul>
+    <li data-target="home">Home</li>
+    <li data-target="about">About</li>
+    <li data-target="hobby">Hobby</li>
+    <li data-target="portfolio">Portfolio</li>
+    <li data-target="contact">Contact</li>
+  </ul>
+</nav>
+
+<!-- Home -->
+<section id="home" class="active">
+  <h2>안녕하세요</h2>
+
+  <img src="images/home.jpg" alt="프로필 이미지" class="profile-img">
+
+  <p>
+    학번 : 202578254<br>
+    이름 : 손준원
+  </p>
+
+  <p>
+    웹프로그래밍 기말 프로젝트로 제작한<br>
+    모바일 자기소개 웹페이지입니다.
+  </p>
+</section>
+
+<!-- About -->
+<section id="about">
+  <h2>About Me</h2>
+  <img src="images/about.jpg" alt="한신대학교 로고">
+  <p>
+    안녕하세요. AI·SW계열에 재학 중인 202578254 손준원입니다.<br><br>
+    현재 경기도 동탄에 거주하고 있으며, 한신대학교에 재학 중입니다.
+    현재 1학년이며, 내년 군 입대를 앞두고 휴학이 예정되어 있습니다.<br><br>
+    다음 페이지에서는 저의 취미에 대해 소개하겠습니다.
+  </p>
+</section>
+
+<!-- Hobby -->
+ <section id="hobby">
+  <h2>My Hobby</h2>
+  <img src="images/hobby.jpg" alt="엔플라잉 앨범 이미지">
+  <p>
+    저의 취미는 음악 감상입니다. 그중에서도 밴드 음악 장르에 큰 관심을 가지고 있으며,
+    밴드 엔플라잉(N.Flying)은 제가 가장 좋아하는 밴드입니다.<br><br>
+    가장 좋아하는 곡은 ‘피었습니다’라는 노래로, 이 노래는 청춘의 무대를 소개하는 노래로, 꼭 추천하고 싶습니다.
+  </p>
+
+  <div class="music-box">
+    <div class="music-title">🎧 추천 곡: 엔플라잉 - 피었습니다</div>
+    <div class="video-wrapper">
+      <iframe
+        src="https://www.youtube.com/embed/K7MRGydUZ_A"
+        allowfullscreen>
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- Portfolio -->
+ <section id="portfolio">
+  <h2>Portfolio</h2>
+  <img src="images/portfolio.jpg" alt="코딩 화면">
+  <p>
+    이번 웹프로그래밍 기말 프로젝트를 통해
+    HTML, CSS, jQuery를 활용한 모바일 웹페이지 제작을 경험하였습니다.<br><br>
+    앞으로 전공 수업과 개인 학습을 통해
+    웹 개발 및 AI·SW 분야의 다양한 프로젝트를 만들어가고 싶습니다.
+  </p>
+</section>
+
+<!-- Contact -->
+ <section id="contact">
+  <h2>Contact</h2>
+  <img src="images/contact.jpg" alt="AI SW 페스티벌 포스터">
+  <p>Email : spn061014@naver.com</p>
+</section>
+
+<footer>
+  © 2025 Mobile Web Programming Project
+</footer>
+
+<script>
+  $('nav li').on('click', function () {
+    const target = $(this).data('target');
+    $('section').removeClass('active');
+    $('#' + target).addClass('active');
+  });
+</script>
+
+</body>
+</html>
